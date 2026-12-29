@@ -25,7 +25,7 @@ It cannot delete a task, take a fourth place, or read what you wrote when closin
 It needs a Mac and Amorce 1.7 or later.
 
 ```bash
-brew install 0xs4cha/nesos/amorce-cli
+brew install 0xs4cha/amorce/amorce-cli
 ```
 
 Turn on **Settings › AI › Connect an AI** in Amorce, once. Then:

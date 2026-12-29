@@ -10,4 +10,4 @@
 
 3. CI runs the tests, builds the command for Apple silicon and Intel, and makes a draft release with the archive. Read it, and publish it.
 
-The [Homebrew tap](https://github.com/0xS4cha/homebrew-nesos) follows the published releases once a day.
+The [Homebrew tap](https://github.com/0xS4cha/homebrew-amorce) follows the published releases once a day.

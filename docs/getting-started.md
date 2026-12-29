@@ -7,7 +7,7 @@
 ## Install
 
 ```bash
-brew install 0xs4cha/nesos/amorce-cli
+brew install 0xs4cha/amorce/amorce-cli
 ```
 
 Homebrew also installs the completions for bash, zsh and fish. The command is a universal binary, for Apple silicon and Intel.
