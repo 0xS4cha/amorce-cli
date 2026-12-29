@@ -1,0 +1,25 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Check that the tag is the version
+        run: test "v$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')" = "$GITHUB_REF_NAME"
+      - run: cargo test --locked
+      - run: cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+      - name: Pack both in one binary
+        run: |
+          mkdir out
+          lipo -create -output out/amorce target/{aarch64,x86_64}-apple-darwin/release/amorce
+          codesign --force --sign - out/amorce
+          out/amorce --version
+          cp LICENSE README.md out/
+          tar -czf "amorce-cli-$GITHUB_REF_NAME-macos.tar.gz" -C out .
+      - run: gh release create "$GITHUB_REF_NAME" amorce-cli-*.tar.gz --draft --verify-tag --title "amorce-cli ${GITHUB_REF_NAME#v}"
+        env: { GH_TOKEN: "${{ github.token }}" }

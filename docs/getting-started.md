@@ -3,9 +3,16 @@
 ## What you need
 
 - a Mac with Amorce 1.7 or later, in `/Applications` or `~/Applications`
-- [Rust](https://rustup.rs) 1.88 or later, to build the command
 
 ## Install
+
+```bash
+brew install 0xs4cha/nesos/amorce-cli
+```
+
+Homebrew also installs the completions for bash, zsh and fish. The command is a universal binary, for Apple silicon and Intel.
+
+To build it yourself, with [Rust](https://rustup.rs) 1.88 or later:
 
 ```bash
 git clone https://github.com/0xS4cha/amorce-cli
@@ -21,7 +28,7 @@ amorce
 
 ## Completions
 
-For zsh, in a folder of your `fpath`:
+Homebrew does this by itself. Otherwise, for zsh, in a folder of your `fpath`:
 
 ```bash
 amorce completions zsh > ~/.zfunc/_amorce

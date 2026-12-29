@@ -7,6 +7,8 @@ Your [Amorce](https://amorce.sacha-dev.me) list, from the terminal.
 Amorce is a to-do list for Mac and iPhone with only three tasks in progress. This command reads the list, adds tasks and moves them.
 The app does the work, so its rules hold and ⌘Z takes changes back.
 
+> Amorce is not in the shop yet. Its [website](https://amorce.sacha-dev.me) can tell you when it is out.
+
 ## Features
 
 - **See the list:** the places, the queue, what comes back, what is done, and a search.
@@ -20,10 +22,10 @@ It cannot delete a task, take a fourth place, or read what you wrote when closin
 
 ## Quick start
 
-It needs a Mac, Amorce 1.7 or later, and [Rust](https://rustup.rs) to build it.
+It needs a Mac and Amorce 1.7 or later.
 
 ```bash
-cargo install --path .
+brew install 0xs4cha/nesos/amorce-cli
 ```
 
 Turn on **Settings › AI › Connect an AI** in Amorce, once. Then:
@@ -41,6 +43,7 @@ pbpaste | amorce add -
 - [Getting started](docs/getting-started.md): install, completions, trying it safely
 - [Commands](docs/commands.md): all of them, with dates, rhythms and JSON
 - [Architecture](docs/architecture.md): how it talks to Amorce
+- [Releasing](docs/releasing.md): publishing a version
 
 An AI agent with a terminal can read [skills/amorce/SKILL.md](skills/amorce/SKILL.md). One that accepts MCP servers does not need this command.
 
