@@ -1,69 +1,59 @@
 # amorce-cli
 
-Your [Amorce](https://amorce.sacha-dev.me) list, from the terminal. Written in Rust.
+Your [Amorce](https://amorce.sacha-dev.me) list, from the terminal.
 
-```console
-$ amorce
-Places
-   1  Finish the slides  10 min left
-      → Open the file
+<p align="center"><img src="docs/screenshots/list.png" width="620" alt="The amorce command shows two tasks in place with their next step, three in the queue and one that comes back later"></p>
 
-Queue
-   2  Call Lea  due 2027-01-01 14:30
-   3  Bins  due 2027-01-05 · weekly:tuesday
-```
+Amorce is a to-do list for Mac and iPhone with only three tasks in progress. This command reads the list, adds tasks and moves them.
+The app does the work, so its rules hold and ⌘Z takes changes back.
 
-## Install
+## Features
 
-It needs a Mac, Amorce 1.7 or later in the Applications folder, and [Rust](https://rustup.rs) to build it.
+- **See the list:** the places, the queue, what comes back, what is done, and a search.
+- **Add fast:** several tasks at once, or one a line from another command.
+- **Dates as you say them:** `friday 14:30`, `tomorrow`, `+3`.
+- **Name a task by a piece of its title.** When several match, nothing changes.
+- **Scripts:** `--json`, exit codes, completions for your shell.
+- **Private:** it talks to the app on your Mac, and nothing goes on the internet.
+
+It cannot delete a task, take a fourth place, or read what you wrote when closing the day.
+
+## Quick start
+
+It needs a Mac, Amorce 1.7 or later, and [Rust](https://rustup.rs) to build it.
 
 ```bash
 cargo install --path .
 ```
 
-Then, once, in Amorce: **Settings › AI › Connect an AI**. This command goes through the same door as the AI apps.
-
-## Use
-
-| Command | What it does |
-|---|---|
-| `amorce` | the places, the queue, and what comes back later |
-| `today`, `queue`, `later`, `done --days 30` | one part of the list |
-| `search <text>`, `show <task>` | find a task, see everything about it |
-| `add <title>…` | add tasks, with `--due`, `--repeat`, `--step`. `add -` reads one a line |
-| `edit <task>` | change `--title`, `--due`, `--repeat`, `--step`, `--if`, `--then` |
-| `place <task> --step "…"` | give it one of the three places |
-| `back <task>`, `top <task>` | back to the queue, or first in it |
-| `check <task> --next "…"` | check its step, and write the next one |
-| `finish <task>` | finish the whole task |
-| `start <task> --minutes 25`, `pause`, `resume` | a session |
-| `completions zsh` | the completions of your shell |
-
-- **`<task>`** is its number in the list, a piece of its title, or the start of its id. When several tasks match, nothing happens and it says which.
-- **Dates:** `today`, `tomorrow`, `friday`, `+3`, `2027-01-15`, with a time if you want one: `"friday 14:30"`. `none` takes the date away.
-- **Rhythms:** `daily`, `workdays`, `weekly:monday,thursday`, `monthly:15`, `none`.
-- **`--json`** prints what Amorce answers, for scripts.
+Turn on **Settings › AI › Connect an AI** in Amorce, once. Then:
 
 ```bash
-amorce add "Call Lea" --due "friday 14:30"
+amorce
+amorce add "Call Zoe" --due "friday 14:30"
+amorce place zoe --step "Find the number"
+amorce check zoe --next "Call"
 pbpaste | amorce add -
-amorce done --days 1 --json | jq -r '.done[].title'
 ```
 
-## What it cannot do
+## Documentation
 
-Delete a task, take a fourth place, or read what you wrote when closing the day. ⌘Z in Amorce takes each change to the list back.
-
-## How it works
-
-It starts `amorce-mcp`, the small program inside the app, and Amorce does the work. It never opens the file of the list, so nothing can be damaged,
-and it needs no access to your disk. If Amorce is closed, it opens in the background. Nothing goes on the internet.
-`AMORCE_MCP` gives another path to `amorce-mcp`.
+- [Getting started](docs/getting-started.md): install, completions, trying it safely
+- [Commands](docs/commands.md): all of them, with dates, rhythms and JSON
+- [Architecture](docs/architecture.md): how it talks to Amorce
 
 An AI agent with a terminal can read [skills/amorce/SKILL.md](skills/amorce/SKILL.md). One that accepts MCP servers does not need this command.
 
-```bash
-cargo test
-```
+## Built with
 
-Inspired by [things3-cli](https://github.com/ossianhempel/things3-cli), without any of its code. [MIT](LICENSE).
+Rust, [clap](https://github.com/clap-rs/clap), [serde](https://serde.rs) and [chrono](https://github.com/chronotope/chrono).
+Inspired by [things3-cli](https://github.com/ossianhempel/things3-cli), without any of its code.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: read [CONTRIBUTING](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+Report a security problem privately, as described in [SECURITY](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
