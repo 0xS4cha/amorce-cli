@@ -1,5 +1,3 @@
-//! The list as Amorce describes it, how to find a task in it, and how it looks in a terminal.
-
 use serde::Deserialize;
 use std::fmt::Write;
 
@@ -77,12 +75,10 @@ impl List {
         }
     }
 
-    /// The tasks still open, in the order of their numbers.
     fn open(&self) -> impl Iterator<Item = &Task> {
         self.places.iter().chain(&self.queue).chain(&self.later)
     }
 
-    /// By its number in the list, the start of its id, or a piece of its title.
     pub fn find(&self, wanted: &str) -> Result<&Task, String> {
         let wanted = wanted.trim();
         if wanted.is_empty() {
@@ -121,7 +117,6 @@ impl List {
         let mut out = String::new();
         for (index, &part) in parts.iter().enumerate() {
             let tasks = self.part(part);
-            // Alone, an empty part says so. Among others, only the places do.
             if tasks.is_empty() && parts.len() > 1 && part != Part::Places {
                 continue;
             }
@@ -223,7 +218,6 @@ fn moment(text: &str) -> String {
     text.replacen('T', " ", 1)
 }
 
-/// A title can come from anywhere. Codes in it must not drive the terminal.
 fn plain(text: &str) -> String {
     text.chars().filter(|letter| !letter.is_control()).collect()
 }

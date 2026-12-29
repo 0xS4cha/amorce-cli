@@ -9,123 +9,104 @@ use serde_json::{Map, Value, json};
 use std::io::{self, IsTerminal, Read, Write};
 use std::process::ExitCode;
 
-/// Your Amorce list, from the terminal.
-///
-/// <TASK> is its number in the list, a piece of its title, or the start of its id.
-/// Nothing here deletes a task, and ⌘Z in Amorce takes each change to the list back.
+const LONG_ABOUT: &str = "Your Amorce list, from the terminal.\n\n<TASK> is its number in the list, a piece of its title, or the start of its id. Nothing here deletes a task, and ⌘Z in Amorce takes each change to the list back.";
+
 #[derive(Parser)]
-#[command(name = "amorce", version)]
+#[command(name = "amorce", version, about = "Your Amorce list, from the terminal", long_about = LONG_ABOUT)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Order>,
-    /// Print what Amorce answers, as JSON
-    #[arg(long, global = true)]
+    #[arg(long, global = true, help = "Print what Amorce answers, as JSON")]
     json: bool,
 }
 
 #[derive(Subcommand)]
 enum Order {
-    /// The places, the queue and what comes back (the default)
+    #[command(about = "The places, the queue and what comes back (the default)")]
     List,
-    /// The three places
-    #[command(alias = "places")]
+    #[command(alias = "places", about = "The three places")]
     Today,
-    /// What waits
+    #[command(about = "What waits")]
     Queue,
-    /// The tasks that come back later
+    #[command(about = "The tasks that come back later")]
     Later,
-    /// What was finished lately
-    #[command(alias = "logbook")]
+    #[command(alias = "logbook", about = "What was finished lately")]
     Done {
-        /// How many days to look back
-        #[arg(long, default_value_t = 7, value_parser = clap::value_parser!(u16).range(0..=365))]
+        #[arg(long, default_value_t = 7, value_parser = clap::value_parser!(u16).range(0..=365), help = "How many days to look back")]
         days: u16,
     },
-    /// Look for words in titles and steps
+    #[command(about = "Look for words in titles and steps")]
     Search { text: String },
-    /// Everything about one task
+    #[command(about = "Everything about one task")]
     Show { task: String },
-    /// Add tasks at the end of the queue
+    #[command(about = "Add tasks at the end of the queue")]
     Add {
-        /// One task for each title. `-` reads them from the input, one a line
-        #[arg(required = true)]
+        #[arg(required = true, help = "One task for each title. `-` reads them from the input, one a line")]
         titles: Vec<String>,
         #[command(flatten)]
         when: When,
-        /// The very first small action
-        #[arg(long)]
+        #[arg(long, help = "The very first small action")]
         step: Option<String>,
     },
-    /// Change a task
-    #[command(group = clap::ArgGroup::new("change").required(true).multiple(true))]
+    #[command(group = clap::ArgGroup::new("change").required(true).multiple(true), about = "Change a task")]
     Edit {
         task: String,
         #[arg(long, group = "change")]
         title: Option<String>,
-        /// today, tomorrow, friday, +3, 2027-01-15, "friday 14:30", or none
-        #[arg(long, group = "change")]
+        #[arg(long, group = "change", help = "today, tomorrow, friday, +3, 2027-01-15, \"friday 14:30\", or none")]
         due: Option<String>,
-        /// daily, workdays, weekly:monday,thursday, monthly:15, or none
-        #[arg(long, group = "change")]
+        #[arg(long, group = "change", help = "daily, workdays, weekly:monday,thursday, monthly:15, or none")]
         repeat: Option<String>,
-        /// The next small action
-        #[arg(long, group = "change")]
+        #[arg(long, group = "change", help = "The next small action")]
         step: Option<String>,
-        /// What could get in the way
-        #[arg(long = "if", group = "change")]
+        #[arg(long = "if", group = "change", help = "What could get in the way")]
         obstacle: Option<String>,
-        /// What you will do if it does
-        #[arg(long = "then", group = "change")]
+        #[arg(long = "then", group = "change", help = "What you will do if it does")]
         plan: Option<String>,
     },
-    /// Give a task one of the three places
+    #[command(about = "Give a task one of the three places")]
     Place {
         task: String,
-        /// Its first step, needed when it has none
-        #[arg(long)]
+        #[arg(long, help = "Its first step, needed when it has none")]
         step: Option<String>,
     },
-    /// Send a task back to the queue
+    #[command(about = "Send a task back to the queue")]
     Back { task: String },
-    /// Put a task at the top of the queue
+    #[command(about = "Put a task at the top of the queue")]
     Top { task: String },
-    /// Check the step of a task, and say what comes next
+    #[command(about = "Check the step of a task, and say what comes next")]
     Check {
         task: String,
-        /// The step after this one
-        #[arg(long)]
+        #[arg(long, help = "The step after this one")]
         next: Option<String>,
     },
-    /// Finish a whole task
+    #[command(about = "Finish a whole task")]
     Finish { task: String },
-    /// Start a session on a task that has a place
+    #[command(about = "Start a session on a task that has a place")]
     Start {
         task: String,
         #[arg(long, value_parser = clap::value_parser!(u8).range(1..=180))]
         minutes: Option<u8>,
     },
-    /// Pause the session
+    #[command(about = "Pause the session")]
     Pause,
-    /// Go on with the session
+    #[command(about = "Go on with the session")]
     Resume,
-    /// Print the completions of your shell
+    #[command(about = "Print the completions of your shell")]
     Completions { shell: Shell },
 }
 
 #[derive(clap::Args)]
 struct When {
-    /// today, tomorrow, friday, +3, 2027-01-15 or "friday 14:30"
-    #[arg(long, conflicts_with = "repeat")]
+    #[arg(long, conflicts_with = "repeat", help = "today, tomorrow, friday, +3, 2027-01-15 or \"friday 14:30\"")]
     due: Option<String>,
-    /// daily, workdays, weekly:monday,thursday or monthly:15
-    #[arg(long)]
+    #[arg(long, help = "daily, workdays, weekly:monday,thursday or monthly:15")]
     repeat: Option<String>,
 }
 
 fn main() -> ExitCode {
     match run(Cli::parse()) {
         Ok(text) => {
-            // A closed pipe, as with `| head`, is not a problem.
             let _ = io::stdout().write_all(text.as_bytes());
             ExitCode::SUCCESS
         }
@@ -199,7 +180,6 @@ fn run(cli: Cli) -> Result<String, String> {
             } else {
                 format!("Added {} tasks", titles.len())
             };
-            // The app takes fifty at a time. More would no longer be one ⌘Z.
             if tasks.len() > 50 {
                 return Err("Fifty tasks at most in one go.".into());
             }
@@ -284,7 +264,6 @@ fn find(wanted: &str) -> Result<list::Task, String> {
     parse(&door::call("read_list", json!({"done_days": 0}))?)?.find(wanted).cloned()
 }
 
-/// Only what was given: the app leaves the rest as it is.
 fn fields<const N: usize>(pairs: [(&str, Option<String>); N]) -> Value {
     Value::Object(pairs.into_iter().filter_map(|(name, value)| Some((name.into(), json!(value?)))).collect::<Map<_, _>>())
 }

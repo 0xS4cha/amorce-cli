@@ -1,8 +1,5 @@
-//! Dates as people type them, turned into the ones the app reads.
-
 use chrono::{Datelike, Days, NaiveDate, NaiveDateTime, NaiveTime, Weekday};
 
-/// `today`, `tomorrow`, `friday`, `+3`, `2027-01-15`, each with an optional time: `friday 14:30`. `none` takes the date away.
 pub fn read(text: &str, today: NaiveDate) -> Result<String, String> {
     let text = text.trim().to_lowercase();
     if text == "none" {
@@ -30,7 +27,6 @@ fn day(text: &str, today: NaiveDate) -> Option<NaiveDate> {
         "today" => Some(today),
         "tomorrow" => today.checked_add_days(Days::new(1)),
         _ => match text.parse::<Weekday>() {
-            // The day itself means the next one, a week from now.
             Ok(weekday) => {
                 let wait = (weekday.num_days_from_monday() + 6 - today.weekday().num_days_from_monday()) % 7 + 1;
                 today.checked_add_days(Days::new(wait.into()))
