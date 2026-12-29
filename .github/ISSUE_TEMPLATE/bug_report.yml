@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Reading the list
+        - Adding or changing tasks
+        - Sessions
+        - Dates and rhythms
+        - Building or installing
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: amorce-cli 0.1.0, Amorce 1.7, macOS 26.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or screenshots
+      description: The command you typed and what it printed. Remove the titles you want to keep private.
